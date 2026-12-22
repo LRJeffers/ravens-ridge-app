@@ -1262,6 +1262,107 @@
             font-weight: bold;
         }
 
+
+        /* MODAL GUÍA DE USO */
+        .guide-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .guide-modal.hidden { display: none; }
+        .guide-content {
+            max-width: 560px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #060906;
+            border: 2px solid var(--green-matrix);
+            box-shadow: 0 0 28px rgba(0, 255, 65, 0.25);
+            border-radius: 6px;
+            padding: 24px 22px;
+            text-align: left;
+            color: var(--green-matrix);
+            font-family: var(--font-code);
+        }
+        .guide-content h2 {
+            color: var(--blue-neon);
+            text-shadow: 0 0 8px var(--blue-neon);
+            font-size: 17px;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .guide-section {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+        }
+        .guide-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 18px;
+        }
+        .guide-section h3 {
+            color: var(--blue-neon);
+            font-size: 13px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .guide-section p, .guide-section li {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--green-matrix);
+        }
+        .guide-section ul {
+            margin: 6px 0 8px 18px;
+            padding: 0;
+        }
+        .guide-section .guide-warning {
+            color: #ff6b6b;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        body.accessible-mode .guide-content {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #12151a;
+            color: #e6edf3;
+        }
+        body.accessible-mode .guide-section p,
+        body.accessible-mode .guide-section li {
+            color: #e6edf3;
+            font-size: 14px;
+        }
+        body.accessible-mode .guide-section h3,
+        body.accessible-mode .guide-content h2 {
+            color: #58a6ff;
+            text-shadow: none;
+        }
+        .backup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .backup-actions button {
+            flex: 1 1 180px;
+            margin: 0;
+            padding: 10px 12px;
+            font-size: 11px;
+            border: 1px solid var(--blue-neon);
+            color: var(--blue-neon);
+            background: transparent;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .backup-actions button:hover {
+            background: rgba(0, 240, 255, 0.12);
+        }
     </style>
 </head>
 <body>
@@ -1278,6 +1379,7 @@
                 </div>
                 <div class="utility-group">
                     <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
+                    <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
                 </div>
             </div>
 
@@ -1313,6 +1415,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1324,7 +1427,7 @@
             <input type="text" id="respuesta-seguridad" placeholder="Escribe tu respuesta...">
         </div>
         <div class="input-group">
-            <label>Intentos restantes: <span id="intentos-restantes">3</span></label>
+            <label><span id="intentos-label">Intentos restantes: </span><span id="intentos-restantes">3</span></label>
         </div>
         <button onmouseenter="tocarSonido('hover')" onclick="validarSeguridad()">DESENCRIPTAR</button>
         <p id="mensaje-error" class="error-message hidden"></p>
@@ -1343,6 +1446,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1373,6 +1477,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1405,6 +1510,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1430,6 +1536,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1443,6 +1550,7 @@
             <div class="image-section">
                 <div class="image-container" id="detalle-image-container">
                     <img id="detalle-imagen" src="" alt="Perfil">
+                    <video id="detalle-video" class="hidden" muted autoplay loop playsinline style="max-width:100%; max-height:100%; object-fit:contain;"></video>
                 </div>
                 <p id="flip-hint" class="flip-hint hidden">Click para revelar identidad</p>
                 <div id="detalle-estado" class="tag-display">ACTIVO</div>
@@ -1476,13 +1584,13 @@
                         <h4>SELECCIONADAS:</h4>
                         <div id="tags-seleccionadas"></div>
                     </div>
-                    <div id="detalle-tag-fijo" class="tag-display fixed hidden" style="margin-top: 15px;"></div>
                 </div>
+                <div id="detalle-tag-fijo" class="tag-display fixed hidden" style="margin: 15px 0;"></div>
                 <div class="input-group">
                     <label>NOTAS:</label>
                     <textarea id="detalle-notas" placeholder="Escribe tus observaciones..."></textarea>
                 </div>
-                <button onclick="guardarYVolver()">GUARDAR Y VOLVER</button>
+                <button id="btn-guardar-volver" onclick="guardarYVolver()">GUARDAR Y VOLVER</button>
             </div>
         </div>
     </div>
@@ -1500,6 +1608,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1539,6 +1648,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1549,7 +1659,7 @@
             </div>
         </div>
         <div class="progreso-tablero">
-            <p><strong>PROGRESO TOMO 2:</strong> <span id="progreso-t2-texto">0/28</span> capítulos</p>
+            <p><strong>PROGRESO TOMO 2:</strong> <span id="progreso-t2-texto">0/28</span> <span id="progreso-t2-unidad">capítulos</span></p>
             <div class="progress-bar">
                 <div id="progreso-t2-barra" class="progress-fill" style="width: 0%;"></div>
             </div>
@@ -1575,9 +1685,9 @@
             <p style="color: var(--green-matrix); font-size: 12px; font-family: var(--font-code);">Elige 1 culpable principal, luego confirma haciendo click de nuevo. Puedes añadir hasta 2 sospechosos adicionales.</p>
             <div class="culpable-grid" id="culpable-grid"></div>
             <div class="culpable-info">
-                <p><strong>CULPABLE:</strong> <span id="culpable-seleccionado">Ninguno</span></p>
-                <p><strong>SOSPECHOSOS:</strong> <span id="sospechosos-seleccionados">Ninguno</span></p>
-                <p style="color: var(--red-blood); margin-top: 10px;">⚠️ Esta selección es PERMANENTE y no puede modificarse.</p>
+                <p><strong id="label-culpable">CULPABLE:</strong> <span id="culpable-seleccionado">Ninguno</span></p>
+                <p><strong id="label-sospechosos">SOSPECHOSOS:</strong> <span id="sospechosos-seleccionados">Ninguno</span></p>
+                <p id="culpable-permanent-warning" style="color: var(--red-blood); margin-top: 10px;">⚠️ Esta selección es PERMANENTE y no puede modificarse.</p>
             </div>
         </div>
     </div>
@@ -1595,6 +1705,7 @@
             <div class="utility-group">
                 <button type="button" class="util-btn util-btn-green btn-toggle-font" onclick="toggleModoAccesible()">👓 Lectura Fácil</button>
                 <button type="button" class="util-btn util-btn-green btn-toggle-sound" onclick="toggleSonidoGlobal()">🔊 Sonido</button>
+                <button type="button" class="util-btn btn-open-guide" onclick="abrirGuia()">❓ Guía</button>
             </div>
         </div>
 
@@ -1694,6 +1805,31 @@
         </div>
     </div>
 
+    <!-- MODAL GUÍA DE USO -->
+    <div id="guide-modal" class="guide-modal hidden" onclick="if(event.target === this) cerrarGuia()">
+        <div class="guide-content">
+            <h2 id="guide-modal-title">¡UN REGALO PARA TI! — GUÍA DE USO</h2>
+            <div class="guide-section">
+                <h3 id="guide-sec1-title">PRIMER ACCESO</h3>
+                <div id="guide-sec1-body"></div>
+            </div>
+            <div class="guide-section">
+                <h3 id="guide-sec2-title">GUARDADO AUTOMÁTICO</h3>
+                <div id="guide-sec2-body"></div>
+                <div class="backup-actions">
+                    <button type="button" id="btn-export-progress" onclick="exportarProgreso()">⬇️ EXPORTAR PROGRESO (.JSON)</button>
+                    <button type="button" id="btn-import-progress" onclick="document.getElementById('import-progress-input').click()">⬆️ IMPORTAR PROGRESO (.JSON)</button>
+                    <input type="file" id="import-progress-input" accept=".json,application/json" style="display:none;" onchange="importarProgreso(event)">
+                </div>
+            </div>
+            <div class="guide-section">
+                <h3 id="guide-sec3-title">¡DISFRUTA LA EXPERIENCIA!</h3>
+                <p id="guide-sec3-body"></p>
+            </div>
+            <button id="guide-close-btn" onclick="cerrarGuia()" style="width: 100%; border-color: var(--green-matrix); color: var(--green-matrix);">CERRAR</button>
+        </div>
+    </div>
+
     <!-- RESET BUTTON -->
     <button class="reset-btn" onclick="resetearTodo()">RESET DE FÁBRICA</button>
 
@@ -1721,7 +1857,15 @@ var CONFIG = {
     rutaImagenes: 'assets/images/'
 };
 
-var idiomaActual = localStorage.getItem(CONFIG.claveLang) || 'es';
+function detectarIdiomaInicial() {
+    var guardado = localStorage.getItem(CONFIG.claveLang);
+    if (guardado === 'es' || guardado === 'en' || guardado === 'pt') return guardado;
+    var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
+    if (navLang.indexOf('en') === 0) return 'en';
+    if (navLang.indexOf('pt') === 0) return 'pt';
+    return 'es';
+}
+var idiomaActual = detectarIdiomaInicial();
 var modoAccesible = localStorage.getItem(CONFIG.claveAccesible) === 'true';
 var sonidoHabilitado = localStorage.getItem(CONFIG.claveSonido) !== 'false';
 var audioDesbloqueado = false;
@@ -1819,7 +1963,45 @@ var I18N = {
         sound_on: "🔊 Sonido",
         sound_off: "🔇 Silencio",
         prompt_alias: "Ingresa un identificador",
-        confirm_reset: "¿ESTÁS SEGURO? Esto borrará TODO tu progreso."
+        confirm_reset: "¿ESTÁS SEGURO? Esto borrará TODO tu progreso.",
+        audio_unlock_title: "⚠️ TOCA PARA INICIAR",
+        audio_unlock_desc: "Activa el sonido para la experiencia completa",
+        audio_unlock_btn: "COMENZAR",
+        clean_format_btn: "🗑️ Limpiar",
+        archive_closed_header: "⚠️ ARCHIVO RAVEN'S RIDGE — CERRADO",
+        continue_btn: "CONTINUAR",
+        close_btn: "CERRAR",
+        reset_btn: "RESET DE FÁBRICA",
+        reset_done_alert: "Reset completado.",
+        selected_tags_label: "SELECCIONADAS:",
+        chapters_unit: "capítulos",
+        permanent_warning: "⚠️ Esta selección es PERMANENTE y no puede modificarse.",
+        noir_download_btn: "DESCARGAR PAQUETE ESPECIAL",
+        volume_prefix: "TOMO ",
+        system_popup_title: "⚠️ SISTEMA",
+        reveal_morwyn: "ALIAS CONFIRMADO - SUJETO: AINSLEY MACALLISTER",
+        reveal_harlan: "IDENTIDAD REVELADA: MICAH LANCASTER",
+        reveal_ainsley: "IDENTIDAD REVELADA - MORWYN SHADE",
+        boot_1: "ARCHIVO RAVEN'S RIDGE - Secuencia de arranque seguro iniciada...",
+        boot_2: "Cargando módulos principales...",
+        boot_3: "Verificando integridad...",
+        boot_4: "Estado: Todos los sistemas operativos",
+        boot_5: "Estableciendo conexión segura...",
+        boot_6: "Acceso concedido.",
+        guide_btn: "❓ Guía",
+        guide_title: "¡UN REGALO PARA TI! — GUÍA DE USO",
+        guide_sec1_title: "PRIMER ACCESO",
+        guide_sec1_html: "<ul><li>Abre la app en tu navegador</li><li>Responde la pregunta de seguridad</li><li>Crea tu alias: el nombre que usarás en el sistema</li><li>¡Listo! Ya puedes explorar</li></ul>",
+        guide_sec2_title: "GUARDADO AUTOMÁTICO",
+        guide_sec2_html: "<p>Tu progreso se guarda en el navegador:</p><ul><li>Capítulos leídos</li><li>Calificaciones</li><li>Evidencias del tablero</li><li>Culpable seleccionado</li><li>Entradas del diario</li><li>Notas de perfiles</li></ul><p class='guide-warning'>Importante: Si borras los datos del navegador, pierdes el progreso.</p>",
+        guide_sec3_title: "¡DISFRUTA LA EXPERIENCIA!",
+        guide_sec3_body: "El Archivo Raven's Ridge está diseñado para mejorar tu inmersión en la historia. ¡No hay respuestas incorrectas..., salvo no elegir a los culpables correctos!",
+        export_progress_btn: "⬇️ EXPORTAR PROGRESO (.JSON)",
+        import_progress_btn: "⬆️ IMPORTAR PROGRESO (.JSON)",
+        export_success: "✅ Respaldo descargado. Guárdalo para restaurar tu progreso en cualquier dispositivo.",
+        import_confirm: "¿Deseas restaurar este respaldo? Reemplazará tu progreso actual en este navegador.",
+        import_success: "✅ Progreso restaurado correctamente. La aplicación se recargará.",
+        import_error: "⚠️ El archivo no es un respaldo válido del Archivo Raven's Ridge."
     },
     en: {
         app_title: "RAVEN'S RIDGE ARCHIVE",
@@ -1913,7 +2095,45 @@ var I18N = {
         sound_on: "🔊 Sound",
         sound_off: "🔇 Mute",
         prompt_alias: "Enter an identifier",
-        confirm_reset: "ARE YOU SURE? This will erase ALL your progress."
+        confirm_reset: "ARE YOU SURE? This will erase ALL your progress.",
+        audio_unlock_title: "⚠️ TAP TO START",
+        audio_unlock_desc: "Enable audio for the full immersive experience",
+        audio_unlock_btn: "START",
+        clean_format_btn: "🗑️ Clear",
+        archive_closed_header: "⚠️ RAVEN'S RIDGE ARCHIVE — CLOSED",
+        continue_btn: "CONTINUE",
+        close_btn: "CLOSE",
+        reset_btn: "FACTORY RESET",
+        reset_done_alert: "Reset completed.",
+        selected_tags_label: "SELECTED:",
+        chapters_unit: "chapters",
+        permanent_warning: "⚠️ This selection is PERMANENT and cannot be modified.",
+        noir_download_btn: "DOWNLOAD SPECIAL PACK",
+        volume_prefix: "VOLUME ",
+        system_popup_title: "⚠️ SYSTEM",
+        reveal_morwyn: "CONFIRMED ALIAS - SUBJECT: AINSLEY MACALLISTER",
+        reveal_harlan: "IDENTITY REVEALED: MICAH LANCASTER",
+        reveal_ainsley: "IDENTITY REVEALED - MORWYN SHADE",
+        boot_1: "RAVEN'S RIDGE ARCHIVE - Secure Boot Sequence Initiated...",
+        boot_2: "Loading core modules...",
+        boot_3: "Checking integrity...",
+        boot_4: "Status: All systems nominal",
+        boot_5: "Establishing secure connection...",
+        boot_6: "Access granted.",
+        guide_btn: "❓ Guide",
+        guide_title: "A GIFT FOR YOU! — USER GUIDE",
+        guide_sec1_title: "FIRST ACCESS",
+        guide_sec1_html: "<ul><li>Open the app in your browser</li><li>Answer the security question</li><li>Create your alias: the callsign you'll use in the system</li><li>All set! You're ready to explore</li></ul>",
+        guide_sec2_title: "AUTO-SAVE",
+        guide_sec2_html: "<p>Your progress is saved automatically in your browser:</p><ul><li>Chapters read</li><li>Ratings</li><li>Evidence board clues</li><li>Selected culprit</li><li>Reading diary entries</li><li>Profile notes</li></ul><p class='guide-warning'>Important: Clearing your browser data will erase your progress.</p>",
+        guide_sec3_title: "ENJOY THE EXPERIENCE!",
+        guide_sec3_body: "The Raven's Ridge Archive is designed to deepen your immersion in the story. There are no wrong answers... except failing to pick the real culprits!",
+        export_progress_btn: "⬇️ EXPORT PROGRESS (.JSON)",
+        import_progress_btn: "⬆️ IMPORT PROGRESS (.JSON)",
+        export_success: "✅ Backup downloaded. Keep it safe to restore your progress on any device.",
+        import_confirm: "Restore this backup? It will replace your current progress in this browser.",
+        import_success: "✅ Progress restored successfully. The app will now reload.",
+        import_error: "⚠️ This file is not a valid Raven's Ridge Archive backup."
     },
     pt: {
         app_title: "ARQUIVO RAVEN'S RIDGE",
@@ -2007,7 +2227,45 @@ var I18N = {
         sound_on: "🔊 Som",
         sound_off: "🔇 Mudo",
         prompt_alias: "Insira um identificador",
-        confirm_reset: "TEM CERTEZA? Isso apagará TODO o seu progresso."
+        confirm_reset: "TEM CERTEZA? Isso apagará TODO o seu progresso.",
+        audio_unlock_title: "⚠️ TOQUE PARA INICIAR",
+        audio_unlock_desc: "Ative o som para a experiência completa",
+        audio_unlock_btn: "COMEÇAR",
+        clean_format_btn: "🗑️ Limpar",
+        archive_closed_header: "⚠️ ARQUIVO RAVEN'S RIDGE — FECHADO",
+        continue_btn: "CONTINUAR",
+        close_btn: "FECHAR",
+        reset_btn: "RESET DE FÁBRICA",
+        reset_done_alert: "Reset concluído.",
+        selected_tags_label: "SELECIONADAS:",
+        chapters_unit: "capítulos",
+        permanent_warning: "⚠️ Esta seleção é PERMANENTE e não pode ser modificada.",
+        noir_download_btn: "BAIXAR PACOTE ESPECIAL",
+        volume_prefix: "VOLUME ",
+        system_popup_title: "⚠️ SISTEMA",
+        reveal_morwyn: "ALIAS CONFIRMADO - SUJEITO: AINSLEY MACALLISTER",
+        reveal_harlan: "IDENTIDADE REVELADA: MICAH LANCASTER",
+        reveal_ainsley: "IDENTIDADE REVELADA - MORWYN SHADE",
+        boot_1: "ARQUIVO RAVEN'S RIDGE - Sequência de inicialização segura iniciada...",
+        boot_2: "Carregando módulos principais...",
+        boot_3: "Verificando integridade...",
+        boot_4: "Status: Todos os sistemas operacionais",
+        boot_5: "Estabelecendo conexão segura...",
+        boot_6: "Acesso concedido.",
+        guide_btn: "❓ Guia",
+        guide_title: "UM PRESENTE PARA VOCÊ! — GUIA DE USO",
+        guide_sec1_title: "PRIMEIRO ACESSO",
+        guide_sec1_html: "<ul><li>Abra o app no seu navegador</li><li>Responda à pergunta de segurança</li><li>Crie seu alias: o codinome que você usará no sistema</li><li>Pronto! Já pode explorar</li></ul>",
+        guide_sec2_title: "SALVAMENTO AUTOMÁTICO",
+        guide_sec2_html: "<p>Seu progresso é salvo automaticamente no navegador:</p><ul><li>Capítulos lidos</li><li>Avaliações</li><li>Evidências do painel</li><li>Culpado selecionado</li><li>Entradas do diário</li><li>Notas de perfis</li></ul><p class='guide-warning'>Importante: Se você apagar os dados do navegador, perderá o progresso.</p>",
+        guide_sec3_title: "APROVEITE A EXPERIÊNCIA!",
+        guide_sec3_body: "O Arquivo Raven's Ridge foi criado para aprofundar sua imersão na história. Não há respostas erradas... exceto não escolher os verdadeiros culpados!",
+        export_progress_btn: "⬇️ EXPORTAR PROGRESSO (.JSON)",
+        import_progress_btn: "⬆️ IMPORTAR PROGRESSO (.JSON)",
+        export_success: "✅ Backup baixado. Guarde-o para restaurar seu progresso em qualquer dispositivo.",
+        import_confirm: "Deseja restaurar este backup? Ele substituirá seu progresso atual neste navegador.",
+        import_success: "✅ Progresso restaurado com sucesso. O aplicativo será recarregado.",
+        import_error: "⚠️ Este arquivo não é um backup válido do Arquivo Raven's Ridge."
     }
 };
 
@@ -2249,8 +2507,91 @@ function actualizarBotonesSonido() {
     });
 }
 
+function abrirGuia() {
+    tocarSonido('click');
+    var modal = document.getElementById('guide-modal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function cerrarGuia() {
+    tocarSonido('click');
+    var modal = document.getElementById('guide-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function exportarProgreso() {
+    tocarSonido('click');
+    var datos = {};
+    for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('rr_') === 0 && key !== CONFIG.claveBloqueo && key !== CONFIG.claveIntentos) {
+            datos[key] = localStorage.getItem(key);
+        }
+    }
+    var payload = {
+        app: 'ravens-ridge-archive',
+        version: '2.2',
+        exportedAt: new Date().toISOString(),
+        data: datos
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var fecha = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'ravens-ridge-backup-' + fecha + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    alert(t('export_success'));
+}
+
+function importarProgreso(event) {
+    var input = event.target;
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            var parsed = JSON.parse(e.target.result);
+            if (!parsed || parsed.app !== 'ravens-ridge-archive' || typeof parsed.data !== 'object' || parsed.data === null) {
+                throw new Error('Invalid backup format');
+            }
+            if (!confirm(t('import_confirm'))) {
+                input.value = '';
+                return;
+            }
+            var keysToRemove = [];
+            for (var i = 0; i < localStorage.length; i++) {
+                var k = localStorage.key(i);
+                if (k && k.indexOf('rr_') === 0 && k !== CONFIG.claveBloqueo && k !== CONFIG.claveIntentos) {
+                    keysToRemove.push(k);
+                }
+            }
+            keysToRemove.forEach(function(k) { localStorage.removeItem(k); });
+            Object.keys(parsed.data).forEach(function(k) {
+                if (k.indexOf('rr_') === 0 && k !== CONFIG.claveBloqueo && k !== CONFIG.claveIntentos && typeof parsed.data[k] === 'string') {
+                    localStorage.setItem(k, parsed.data[k]);
+                }
+            });
+            tocarSonido('unlock');
+            alert(t('import_success'));
+            location.reload();
+        } catch (err) {
+            tocarSonido('error');
+            alert(t('import_error'));
+        } finally {
+            input.value = '';
+        }
+    };
+    reader.readAsText(file);
+}
+
 function aplicarIdioma(lang) {
+    document.documentElement.lang = lang === 'es' ? 'es-419' : lang;
     document.title = t('app_title');
+
     // Pantalla de desbloqueo de audio inicial
     var aTitle = document.getElementById('audio-unlock-title');
     if (aTitle) aTitle.textContent = t('audio_unlock_title');
@@ -2260,18 +2601,50 @@ function aplicarIdioma(lang) {
     if (aBtn) aBtn.textContent = t('audio_unlock_btn');
 
     // Barra de utilidades e interfaz superior
-        actualizarBotonesModoAccesible();
+    actualizarBotonesModoAccesible();
     actualizarBotonesSonido();
+    document.querySelectorAll('.btn-open-guide').forEach(function(btn) {
+        btn.textContent = t('guide_btn');
+    });
 
-    
+    // Modal Guía de uso
+    var gTitle = document.getElementById('guide-modal-title');
+    if (gTitle) gTitle.textContent = t('guide_title');
+    var gS1T = document.getElementById('guide-sec1-title');
+    if (gS1T) gS1T.textContent = t('guide_sec1_title');
+    var gS1B = document.getElementById('guide-sec1-body');
+    if (gS1B) gS1B.innerHTML = t('guide_sec1_html');
+    var gS2T = document.getElementById('guide-sec2-title');
+    if (gS2T) gS2T.textContent = t('guide_sec2_title');
+    var gS2B = document.getElementById('guide-sec2-body');
+    if (gS2B) gS2B.innerHTML = t('guide_sec2_html');
+    var gS3T = document.getElementById('guide-sec3-title');
+    if (gS3T) gS3T.textContent = t('guide_sec3_title');
+    var gS3B = document.getElementById('guide-sec3-body');
+    if (gS3B) gS3B.textContent = t('guide_sec3_body');
+    var gClose = document.getElementById('guide-close-btn');
+    if (gClose) gClose.textContent = t('close_btn');
+    var expBtn = document.getElementById('btn-export-progress');
+    if (expBtn) expBtn.textContent = t('export_progress_btn');
+    var impBtn = document.getElementById('btn-import-progress');
+    if (impBtn) impBtn.textContent = t('import_progress_btn');
+
+    // Botón global de Reset
+    var resetBtn = document.querySelector('.reset-btn');
+    if (resetBtn) resetBtn.textContent = t('reset_btn');
+
     // Pantalla Seguridad
+    var secH1 = document.querySelector('#pantalla-seguridad h1');
+    if (secH1) secH1.textContent = t('app_title');
     var secQ = document.querySelector('#pantalla-seguridad label');
     if (secQ) secQ.innerHTML = t('security_q_label');
     var secInput = document.getElementById('respuesta-seguridad');
     if (secInput) secInput.placeholder = t('security_q_placeholder');
+    var intLbl = document.getElementById('intentos-label');
+    if (intLbl) intLbl.textContent = t('attempts_remaining');
     var secBtn = document.querySelector('#pantalla-seguridad button[onclick="validarSeguridad()"]');
     if (secBtn) secBtn.textContent = t('decrypt_btn');
-    
+
     // Pantalla Registro
     var regTitle = document.querySelector('#pantalla-registro h1');
     if (regTitle) regTitle.textContent = t('new_user_detected');
@@ -2283,6 +2656,8 @@ function aplicarIdioma(lang) {
     if (regBtn) regBtn.textContent = t('boot_system_btn');
 
     // Dashboard
+    var dashH1 = document.querySelector('#pantalla-dashboard h1');
+    if (dashH1) dashH1.textContent = t('app_title');
     var user = localStorage.getItem(CONFIG.claveUsuario) || '';
     var wlc = document.querySelector('#pantalla-dashboard .welcome-text');
     if (wlc) wlc.innerHTML = t('welcome_back') + '<span id="nombre-display">' + user + '</span>';
@@ -2307,7 +2682,7 @@ function aplicarIdioma(lang) {
     var profH1 = document.querySelector('#pantalla-perfiles h1');
     if (profH1) profH1.textContent = t('profiles_title');
 
-    // Capitulos
+    // Capítulos
     var capH1 = document.querySelector('#pantalla-capitulos h1');
     if (capH1) capH1.textContent = t('chapters_title');
     var globProg = document.querySelector('#pantalla-capitulos .progress-container h3');
@@ -2319,32 +2694,48 @@ function aplicarIdioma(lang) {
     }
     var capSearch = document.getElementById('capitulos-buscador-input');
     if (capSearch) capSearch.placeholder = t('search_chapter_ph');
+    actualizarProgresoGlobal();
 
     // Tablero
     var tabH1 = document.querySelector('#pantalla-tablero h1');
     if (tabH1) tabH1.textContent = t('board_title');
     var progT2P = document.querySelector('#pantalla-tablero .progreso-tablero p strong');
     if (progT2P) progT2P.textContent = t('tomo2_progress');
+    var progT2Unit = document.getElementById('progreso-t2-unidad');
+    if (progT2Unit) progT2Unit.textContent = t('chapters_unit');
     var msjCulp = document.getElementById('mensaje-culpable');
     if (msjCulp) msjCulp.textContent = t('culprit_warning');
-    var searchSubH3 = document.querySelector('#pantalla-tablero .tablero-section:nth-of-type(1) h3');
-    if (searchSubH3) searchSubH3.textContent = t('search_subject_title');
+    var tabSections = document.querySelectorAll('#pantalla-tablero .tablero-section');
+    if (tabSections.length >= 1) {
+        var searchSubH3 = tabSections[0].querySelector('h3');
+        if (searchSubH3) searchSubH3.textContent = t('search_subject_title');
+    }
     var busqInput = document.getElementById('buscador-input');
     if (busqInput) busqInput.placeholder = t('search_subject_ph');
-    var evidH3 = document.querySelector('#pantalla-tablero .tablero-section:nth-of-type(2) h3');
-    if (evidH3) evidH3.textContent = t('evidences_title');
-    var evidDesc = document.querySelector('#pantalla-tablero .tablero-section:nth-of-type(2) p');
-    if (evidDesc) evidDesc.textContent = t('evidences_desc');
+    if (tabSections.length >= 2) {
+        var evidH3 = tabSections[1].querySelector('h3');
+        if (evidH3) evidH3.textContent = t('evidences_title');
+        var evidDesc = tabSections[1].querySelector('p');
+        if (evidDesc) evidDesc.textContent = t('evidences_desc');
+    }
     var culpSelH3 = document.querySelector('#pantalla-tablero .culpable-section h3');
     if (culpSelH3) culpSelH3.textContent = t('select_culprit_title');
     var culpSelDesc = document.querySelector('#pantalla-tablero .culpable-section p');
     if (culpSelDesc) culpSelDesc.textContent = t('select_culprit_desc');
+    var lblCulp = document.getElementById('label-culpable');
+    if (lblCulp) lblCulp.textContent = t('culprit_label');
+    var lblSosp = document.getElementById('label-sospechosos');
+    if (lblSosp) lblSosp.textContent = t('suspects_label');
+    var permWarn = document.getElementById('culpable-permanent-warning');
+    if (permWarn) permWarn.textContent = t('permanent_warning');
 
     // Diario
     var diarH1 = document.querySelector('#pantalla-diario h1');
     if (diarH1) diarH1.textContent = t('diary_title');
     var diarCapP = document.querySelector('#pantalla-diario .diario-capitulo-info p:nth-of-type(1) strong');
     if (diarCapP) diarCapP.textContent = t('current_chapter_label');
+    var diarCapSel = document.getElementById('diario-capitulo-seleccionado');
+    if (diarCapSel && !capituloDiarioActual) diarCapSel.textContent = t('none');
     var diarHint = document.querySelector('#pantalla-diario .diario-capitulo-info p:nth-of-type(2)');
     if (diarHint) diarHint.textContent = t('diary_hint');
     var diarSelH3 = document.querySelector('#pantalla-diario .tablero-section h3');
@@ -2362,20 +2753,23 @@ function aplicarIdioma(lang) {
     if (diarSavedInd) diarSavedInd.textContent = t('entry_saved');
     var diarClearBtn = document.querySelector('#pantalla-diario button[onclick*="limpiarFormatoDiario"]');
     if (diarClearBtn) diarClearBtn.textContent = t('clean_format_btn');
+
+    // Mensaje final
     var finH1 = document.querySelector('#mensaje-final-modal h1');
     if (finH1) finH1.textContent = t('archive_closed_header');
     var finBtn = document.querySelector('#mensaje-final-modal .cerrar-btn');
     if (finBtn) finBtn.textContent = t('continue_btn');
 
-
     // Detalle Perfil
     var tagsLbl = document.querySelector('#tags-section label');
     if (tagsLbl) tagsLbl.textContent = t('tags_label');
+    var selTagsH4 = document.querySelector('#pantalla-perfil-detalle .tags-selected h4');
+    if (selTagsH4) selTagsH4.textContent = t('selected_tags_label');
     var notesLbl = document.querySelector('#pantalla-perfil-detalle .input-group:last-of-type label');
     if (notesLbl) notesLbl.textContent = t('notes_label');
     var notesInput = document.getElementById('detalle-notas');
     if (notesInput) notesInput.placeholder = t('notes_placeholder');
-    var saveRetBtn = document.querySelector('#pantalla-perfil-detalle button[onclick*="guardarYVolver"]');
+    var saveRetBtn = document.getElementById('btn-guardar-volver');
     if (saveRetBtn) saveRetBtn.textContent = t('save_return_btn');
 
     // Select Etiquetas options
@@ -2389,8 +2783,8 @@ function aplicarIdioma(lang) {
 
     // Rating Modal
     var ratH2 = document.querySelector('#rating-modal h2');
-    if (ratH2) ratH2.textContent = t('rating_title');
-    var ratCats = document.querySelectorAll('#rating-modal .rating-category h4');
+    if (ratH2 && !capituloActualCalificacion) ratH2.textContent = t('rating_title');
+    var ratCats = document.querySelectorAll('#rating-modal .rating-category h3');
     if (ratCats.length >= 3) {
         ratCats[0].textContent = t('rating_quality');
         ratCats[1].textContent = t('rating_spicy');
@@ -2406,8 +2800,10 @@ function aplicarIdioma(lang) {
     if (noirH1) noirH1.textContent = t('noir_gift_title');
     var noirP = document.getElementById('noir-mensaje');
     if (noirP) noirP.textContent = t('noir_gift_desc');
-    var noirBtn = document.querySelector('#pantalla-noir-reward button');
-    if (noirBtn) noirBtn.textContent = t('understood_btn');
+    var noirDl = document.querySelector('#pantalla-noir-reward .download-btn');
+    if (noirDl) noirDl.textContent = t('noir_download_btn');
+    var noirBtn = document.querySelector('#pantalla-noir-reward .close-btn');
+    if (noirBtn) noirBtn.textContent = t('close_btn');
 }
 
 function tocarSonido(tipo) {
@@ -2486,13 +2882,13 @@ function iniciarBootSequence(nombre) {
     bootText.innerHTML = '';
     tocarSonido('unlock');
     var lineas = [
-        'ARCHIVO RAVEN\'S RIDGE - Secure Boot Sequence Initiated...',
-        'Loading core modules...',
-        'Checking integrity...',
-        'Status: All systems nominal',
-        'Establishing secure connection...',
+        t('boot_1'),
+        t('boot_2'),
+        t('boot_3'),
+        t('boot_4'),
+        t('boot_5'),
         t('welcome_back') + nombre,
-        'Access granted.<span class="blink">_</span>'
+        t('boot_6') + '<span class="blink">_</span>'
     ];
     var i = 0;
     var intervalo = setInterval(function() {
@@ -2511,7 +2907,7 @@ function mostrarDashboard(nombre) { mostrarPantalla('pantalla-dashboard'); docum
 function cerrarSesion() { localStorage.removeItem(CONFIG.claveUsuario); location.reload(); }
 function mostrarMensaje(msg) { alert(msg); }
 function resetearTodo() {
-    if (confirm(t('confirm_reset'))) { localStorage.clear(); alert('Reset completado.'); location.reload(); }
+    if (confirm(t('confirm_reset'))) { localStorage.clear(); alert(t('reset_done_alert')); location.reload(); }
 }
 
 function getProgreso() { var g = localStorage.getItem(CONFIG.claveProgreso); return g ? JSON.parse(g) : { tomo1: { completados: [], epilogue: false }, tomo2: { completados: [], epilogue: false, extra: false } }; }
@@ -2616,12 +3012,13 @@ function renderizarTablero() {
     var progreso = getProgreso();
     var culpableData = getCulpable();
     var evidenciasPerfiles = getEvidenciasPerfiles();
-    var capitulosT2 = progreso.tomo2.completados.length;
+    var capitulosT2 = progreso.tomo2.completados.filter(function(c) { return c !== 0; }).length;
     var totalT2 = CAPITULOS.tomo2.capitulos;
-    var porcentajeT2 = Math.round((capitulosT2 / totalT2) * 100);
+    var porcentajeT2 = Math.min(100, Math.round((capitulosT2 / totalT2) * 100));
     document.getElementById('progreso-t2-texto').textContent = capitulosT2 + '/' + totalT2;
     document.getElementById('progreso-t2-barra').style.width = porcentajeT2 + '%';
-    if (capitulosT2 >= 22 && !culpableData.bloqueado) { document.getElementById('mensaje-culpable').style.display = 'block'; }
+    var msjCulpEl = document.getElementById('mensaje-culpable');
+    if (msjCulpEl) { msjCulpEl.style.display = (capitulosT2 >= 22 && !culpableData.bloqueado) ? 'block' : 'none'; }
     document.getElementById('buscador-input').value = '';
     document.getElementById('buscador-sugerencias').classList.add('hidden');
     document.getElementById('buscador-resultado').classList.add('hidden');
@@ -2642,7 +3039,7 @@ function renderizarTablero() {
         evidencias.forEach(function(ev, index) {
             evidenciasHTML += '<div class="evidencia-item-mini' + (ev.completado ? ' completed' : '') + '">' +
                 '<div class="evidencia-checkbox-mini" onclick="toggleEvidenciaPerfil(\'' + perfilId + '\', ' + index + ')"></div>' +
-                '<input type="text" class="evidencia-input-mini" value="' + ev.texto + '" onchange="actualizarEvidenciaPerfil(\'' + perfilId + '\', ' + index + ', this.value)" ' + (culpableData.bloqueado ? 'disabled' : '') + '>' +
+                '<input type="text" class="evidencia-input-mini" value="' + String(ev.texto || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '" onchange="actualizarEvidenciaPerfil(\'' + perfilId + '\', ' + index + ', this.value)" ' + (culpableData.bloqueado ? 'disabled' : '') + '>' +
                 '<button class="evidencia-delete-btn-mini" onclick="eliminarEvidenciaPerfil(\'' + perfilId + '\', ' + index + ')" ' + (culpableData.bloqueado ? 'disabled style="opacity:0.5"' : '') + '>X</button>' +
                 '</div>';
         });
@@ -2661,11 +3058,9 @@ function renderizarTablero() {
     CULPABLES_POSIBLES.forEach(function(culp) {
         var card = document.createElement('div');
         card.className = 'culpable-card';
-        if (culpableData.bloqueado) {
-            card.classList.add('locked');
-            if (culp.id === culpableData.culpable) { card.classList.add('selected-culpable'); }
-            else if (culpableData.sospechosos.indexOf(culp.id) !== -1) { card.classList.add('selected-sospechoso'); }
-        }
+        if (culp.id === culpableData.culpable) { card.classList.add('selected-culpable'); }
+        else if (culpableData.sospechosos.indexOf(culp.id) !== -1) { card.classList.add('selected-sospechoso'); }
+        if (culpableData.bloqueado) { card.classList.add('locked'); }
         card.innerHTML = '<img src="' + CONFIG.rutaImagenes + culp.imagen + '" alt="' + culp.nombre + '">' +
             '<h4>' + culp.nombre + '</h4>';
         if (!culpableData.bloqueado) { card.onclick = function() { seleccionarCulpable(culp.id); }; }
@@ -2733,7 +3128,7 @@ function mostrarPopupSistema(mensaje) {
     if (document.getElementById('popup-sistema')) { document.getElementById('popup-sistema').remove(); }
     var overlay = document.createElement('div'); overlay.id = 'popup-overlay'; overlay.className = 'popup-overlay';
     var popup = document.createElement('div'); popup.id = 'popup-sistema'; popup.className = 'popup-sistema';
-    popup.innerHTML = '<h2 style="color: var(--blue-neon); margin-bottom: 20px; font-size: 16px;">⚠️ SYSTEM</h2><p style="color: var(--green-matrix); margin-bottom: 25px; line-height: 1.8; white-space: pre-line; font-size: 13px;">' + mensaje + '</p><button id="popup-cerrar-btn" style="width: auto; padding: 10px 30px; font-size: 12px; border-color: var(--green-matrix); color: var(--green-matrix);">' + t('understood_btn') + '</button>';
+    popup.innerHTML = '<h2 style="color: var(--blue-neon); margin-bottom: 20px; font-size: 16px;">' + t('system_popup_title') + '</h2><p style="color: var(--green-matrix); margin-bottom: 25px; line-height: 1.8; white-space: pre-line; font-size: 13px;">' + mensaje + '</p><button id="popup-cerrar-btn" style="width: auto; padding: 10px 30px; font-size: 12px; border-color: var(--green-matrix); color: var(--green-matrix);">' + t('understood_btn') + '</button>';
     document.body.appendChild(overlay); document.body.appendChild(popup);
     document.getElementById('popup-cerrar-btn').addEventListener('click', function() { if (document.getElementById('popup-overlay')) { document.getElementById('popup-overlay').remove(); } if (document.getElementById('popup-sistema')) { document.getElementById('popup-sistema').remove(); } });
     tocarSonido('unlock');
@@ -2763,7 +3158,7 @@ function abrirCalificacion(tomo, cap) {
     }
     
     var tituloCap = cap === 0 ? t('prologue') : cap === 'epilogue' ? t('epilogue') : cap === 'extra' ? t('extra_scene') : t('chapter_prefix') + cap;
-    document.getElementById('rating-capitulo-titulo').textContent = 'TOMO ' + tomo + ' - ' + tituloCap;
+    document.getElementById('rating-capitulo-titulo').textContent = t('volume_prefix') + tomo + ' - ' + tituloCap;
     
     configurarCalificacionCategoria('calidad', '⭐', calificacionTemporal.calidad);
     configurarCalificacionCategoria('spicy', '🌶️', calificacionTemporal.spicy);
@@ -2869,7 +3264,7 @@ function abrirPerfil(id, imagenSrc, progreso) {
     for (var i = 0; i < PERFILES.length; i++) { if (PERFILES[i].id === id) { perfilActual = PERFILES[i]; break; } }
     if (!perfilActual) return;
     document.getElementById('detalle-nombre').textContent = perfilActual.nombre; document.getElementById('detalle-nombre-completo').textContent = perfilActual.nombre; document.getElementById('detalle-rol').textContent = perfilActual.rol;
-    var imageContainer = document.getElementById('detalle-image-container'), detalleImg = document.getElementById('detalle-imagen'), flipHint = document.getElementById('flip-hint'), revealMsg = document.getElementById('reveal-message'), estadoDiv = document.getElementById('detalle-estado'), descripcionDiv = document.getElementById('detalle-descripcion');
+    var imageContainer = document.getElementById('detalle-image-container'), detalleImg = document.getElementById('detalle-imagen'), detalleVid = document.getElementById('detalle-video'), flipHint = document.getElementById('flip-hint'), revealMsg = document.getElementById('reveal-message'), estadoDiv = document.getElementById('detalle-estado'), descripcionDiv = document.getElementById('detalle-descripcion'); if (detalleImg) detalleImg.classList.remove('hidden'); if (detalleVid) { detalleVid.classList.add('hidden'); detalleVid.removeAttribute('src'); }
     imageContainer.classList.remove('reveal-ready'); imageContainer.classList.remove('cassidy-glitch'); flipHint.classList.add('hidden'); revealMsg.classList.add('hidden'); revealMsg.textContent = ''; imageContainer.onclick = null;
     
     var tagsSt = STATUS_TAGS_I18N[idiomaActual] || STATUS_TAGS_I18N.es;
@@ -2892,7 +3287,7 @@ function abrirPerfil(id, imagenSrc, progreso) {
                     morwynRevelado = true;
                     detalleImg.src = CONFIG.rutaImagenes + perfilActual.imagenRevelada;
                     tocarSonido('reveal');
-                    revealMsg.textContent = 'ALIAS CONFIRMADO - SUJETO: AINSLEY MACALLISTER';
+                    revealMsg.textContent = t('reveal_morwyn');
                     revealMsg.classList.remove('hidden');
                     estadoDiv.textContent = tagsSt.alias_ainsley;
                     estadoDiv.classList.add('fixed');
@@ -2914,7 +3309,7 @@ function abrirPerfil(id, imagenSrc, progreso) {
                     harlanRevelado = true;
                     detalleImg.src = CONFIG.rutaImagenes + perfilActual.imagenRevelada;
                     tocarSonido('reveal');
-                    revealMsg.textContent = 'IDENTIDAD REVELADA: MICAH LANCASTER';
+                    revealMsg.textContent = t('reveal_harlan');
                     revealMsg.classList.remove('hidden');
                     estadoDiv.textContent = tagsSt.encubierto;
                     estadoDiv.classList.add('fixed');
@@ -2932,7 +3327,7 @@ function abrirPerfil(id, imagenSrc, progreso) {
         descripcionDiv.textContent = descBase;
     }
     else if (perfilActual.id === 'PERFIL_03_AINSLEY') {
-        if (tieneCapitulo(progreso, 2, 26)) { detalleImg.src = CONFIG.rutaImagenes + perfilActual.imagenFinal; estadoDiv.textContent = tagsSt.mente_maestra; estadoDiv.classList.add('fixed'); revealMsg.textContent = 'IDENTIDAD REVELADA - MORWYN SHADE'; revealMsg.classList.remove('hidden'); }
+        if (tieneCapitulo(progreso, 2, 26)) { detalleImg.src = CONFIG.rutaImagenes + perfilActual.imagenFinal; estadoDiv.textContent = tagsSt.mente_maestra; estadoDiv.classList.add('fixed'); revealMsg.textContent = t('reveal_ainsley'); revealMsg.classList.remove('hidden'); }
         else { detalleImg.src = CONFIG.rutaImagenes + perfilActual.imagen; estadoDiv.textContent = tagsSt.activa; estadoDiv.classList.remove('fixed'); }
         descripcionDiv.textContent = perfilActual.descripcion;
     }
@@ -2958,7 +3353,7 @@ function abrirPerfil(id, imagenSrc, progreso) {
         descripcionDiv.textContent = perfilActual.descripcion;
     }
     else {
-        if (perfilActual.imagen && perfilActual.imagen.includes('.mp4')) { detalleImg.outerHTML = '<video id="detalle-imagen" src="' + CONFIG.rutaImagenes + perfilActual.imagen + '" muted autoplay loop style="max-width:100%; max-height:100%; object-fit:contain;"></video>'; }
+        if (perfilActual.imagen && perfilActual.imagen.includes('.mp4')) { if (detalleImg) detalleImg.classList.add('hidden'); if (detalleVid) { detalleVid.src = CONFIG.rutaImagenes + perfilActual.imagen; detalleVid.classList.remove('hidden'); } }
         else { detalleImg.src = imagenSrc || CONFIG.rutaImagenes + perfilActual.imagen; }
         descripcionDiv.textContent = perfilActual.descripcion;
     }
@@ -3058,7 +3453,7 @@ function seleccionarCapituloDiario(tomo, cap) {
     var capId = 't' + tomo + '_' + (cap === 'epilogue' ? 'epi' : cap === 'extra' ? 'extra' : cap === 0 ? 'p0' : 'c' + cap);
     capituloDiarioActual = capId;
     var tituloCap = cap === 0 ? t('prologue') : cap === 'epilogue' ? t('epilogue') : cap === 'extra' ? t('extra_scene') : t('chapter_prefix') + cap;
-    document.getElementById('diario-capitulo-seleccionado').textContent = 'TOMO ' + tomo + ' - ' + tituloCap;
+    document.getElementById('diario-capitulo-seleccionado').textContent = t('volume_prefix') + tomo + ' - ' + tituloCap;
     var diario = getDiario(), contenido = diario[capId] || '';
     document.getElementById('diario-editor').innerHTML = contenido;
     document.getElementById('diario-guardado-indicador').classList.add('hidden');
